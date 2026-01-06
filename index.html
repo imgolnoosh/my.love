@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فقط برای تو ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Vazirmatn', sans-serif;
+  background: linear-gradient(135deg, #c9a7eb, #ffb347);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 15px 12px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  box-sizing: border-box;
+}
+
+.bears { font-size: 36px; margin-bottom: 6px; }
+h1 { margin: 6px 0; font-weight: 500; font-size: 1.4rem; }
+#promptText { font-weight: 300; font-size: 0.95rem; margin-bottom: 12px; }
+
+input {
+  width: 90%;
+  max-width: 240px;
+  padding: 8px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+button {
+  width: 90%;
+  max-width: 240px;
+  padding: 8px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13px;
+  color: #fff;
+  background: #ff7a3d;
+  cursor: pointer;
+}
+
+button:hover { background: #ff6320; }
+
+#welcomeText {
+  display: none;
+  font-weight: 500;
+  margin: 10px 0 12px;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#videoButton {
+  display: none;
+  margin-top: 12px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#video {
+  display: none;
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.7);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.7); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+}
+
+@media(max-width: 480px) {
+  .card { max-width: 280px; padding: 10px; }
+  .bears { font-size: 28px; }
+  h1 { font-size: 1.2rem; }
+  #welcomeText { font-size: 0.9rem; line-height: 1.4; }
+  input, button { font-size: 12px; padding: 6px; width: 80%; max-width: 200px; }
+  #videoButton { font-size: 20px; }
+  #video { margin-top: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+  <div class="bears">🐻🐼</div>
+  <h1>فقط برای تو</h1>
+  <p id="promptText">رمز رو وارد کن تا ادامه بدی 💕</p>
+  <input type="password" id="pass" placeholder="رمز ورود">
+  <button onclick="check()">ورود</button>
+
+  <div id="welcomeText">
+    عشقم، نور چشمم، خرس قشنگم 🐻💞<br>
+    یه سال شد که میشناسمت، بهترین روزای عمرم رو کنارت داشتم و خواهم داشت<br>
+    بهترین روزا رو برات میسازم<br>
+    بمونی برام قلبم 🤍
+  </div>
+
+  <div id="videoButton" onclick="showVideo()">🎬 پخش ویدیو</div>
+
+  <video id="video" controls>
+    <source src="https://cdn.imgurl.ir/uploads/h15287_66cc96dfd21b457fab4337ade6c16084.mov" type="video/mp4">
+    مرورگر شما ویدیو را پشتیبانی نمی‌کند.
+  </video>
+</div>
+
+<script>
+let heartInterval;
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (14 + Math.random()*20) + "px";
+  heart.style.animationDuration = (5 + Math.random()*5) + "s";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(()=>heart.remove(),10000);
+}
+
+function check(){
+  const p = document.getElementById("pass").value;
+  if(p==="AG2323"){
+    document.getElementById("pass").style.display="none";
+    document.querySelector("button").style.display="none";
+    document.getElementById("promptText").style.display="none";
+
+    document.getElementById("welcomeText").style.display="block";
+    document.getElementById("videoButton").style.display="block";if(!heartInterval){ heartInterval=setInterval(createHeart,500); }
+  } else { alert("رمز اشتباهه 💔"); }
+}
+
+function showVideo(){
+  document.getElementById("welcomeText").style.display="none";
+  document.getElementById("videoButton").style.display="none";
+  document.getElementById("video").style.display="block";
+}
+</script>
+</body>
+</html>
